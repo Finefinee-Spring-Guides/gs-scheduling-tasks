@@ -9,14 +9,11 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 @Component
-public class ScheduledTasks {
+public class ScheduledTasks extends Tasks {
 
-    private static final Logger log = LoggerFactory.getLogger(ScheduledTasks.class);
-
-    private static final SimpleDateFormat dateFormat = new SimpleDateFormat("HH:mm:ss");
-
-    @Scheduled(fixedRate = 5000, initialDelay = 15000)
+    @Override
+    @Scheduled(fixedDelay = 5000, initialDelay = 10000)
     public void reportCurrentTime() {
-        log.info("The time is now: {}", dateFormat.format(new Date()));
+        super.reportCurrentTime();
     }
 }
